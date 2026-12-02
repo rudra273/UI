@@ -111,10 +111,6 @@ export default async function ComponentDetailPage({
       {/* Breadcrumb + Header */}
       <div className="border-b border-ink/8 pb-8">
         <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink/45">
-          <Link href="/" className="transition-colors hover:text-ink">
-            Overview
-          </Link>
-          <span>/</span>
           <span>{item.group}</span>
           <span>/</span>
           <span className="text-ink/80">{item.label}</span>
@@ -144,7 +140,7 @@ export default async function ComponentDetailPage({
         className="mt-auto grid grid-cols-1 gap-3 border-t border-ink/8 pt-8 sm:grid-cols-2"
       >
         <div>
-          {prev ? (
+          {prev && (
             <Link
               href={prev.href}
               className="group flex flex-col rounded-md border border-ink/10 p-4 transition-colors hover:border-ink/25 hover:bg-paper-2/60"
@@ -154,18 +150,6 @@ export default async function ComponentDetailPage({
               </span>
               <span className="mt-1 font-display text-base font-semibold text-ink">
                 {prev.label}
-              </span>
-            </Link>
-          ) : (
-            <Link
-              href="/"
-              className="group flex flex-col rounded-md border border-ink/10 p-4 transition-colors hover:border-ink/25 hover:bg-paper-2/60"
-            >
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink/45">
-                Back
-              </span>
-              <span className="mt-1 font-display text-base font-semibold text-ink">
-                Overview
               </span>
             </Link>
           )}

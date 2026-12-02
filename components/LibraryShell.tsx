@@ -22,14 +22,14 @@ export default function LibraryShell({ children }: { children: ReactNode }) {
   }, [drawerOpen]);
 
   const activeItem = ALL_CATALOG_ITEMS.find((item) => item.href === pathname);
-  const activeLabel = activeItem?.label ?? "Overview";
+  const activeLabel = activeItem?.label ?? ALL_CATALOG_ITEMS[0]?.label ?? "";
 
   const navContent = (
     <div className="flex h-full flex-col">
       {/* Sidebar brand header */}
       <div className="flex h-16 shrink-0 items-center justify-between border-b border-ink/8 px-5">
         <Link
-          href="/"
+          href="/components/atmosphere"
           onClick={() => setDrawerOpen(false)}
           className="flex items-center gap-2.5"
         >
@@ -48,36 +48,6 @@ export default function LibraryShell({ children }: { children: ReactNode }) {
         aria-label="Component library navigation"
         className="flex-1 space-y-6 overflow-y-auto px-3 py-5"
       >
-        <div>
-          <p className="px-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink/40">
-            Library
-          </p>
-          <ul className="mt-2 space-y-0.5">
-            <li>
-              <Link
-                href="/"
-                onClick={() => setDrawerOpen(false)}
-                aria-current={pathname === "/" ? "page" : undefined}
-                className={`group flex items-center gap-2 rounded-sm px-2.5 py-2 text-sm transition-colors ${
-                  pathname === "/"
-                    ? "bg-paper-2 font-medium text-ink"
-                    : "text-ink/60 hover:bg-paper-2/60 hover:text-ink"
-                }`}
-              >
-                <span
-                  aria-hidden
-                  className={`h-1.5 w-1.5 shrink-0 rounded-full transition-colors ${
-                    pathname === "/"
-                      ? "bg-primary-ink"
-                      : "bg-ink/15 group-hover:bg-ink/35"
-                  }`}
-                />
-                <span>Overview</span>
-              </Link>
-            </li>
-          </ul>
-        </div>
-
         {CATALOG_GROUPS.map((group) => (
           <div key={group.group}>
             <p className="px-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink/40">
@@ -148,7 +118,10 @@ export default function LibraryShell({ children }: { children: ReactNode }) {
       {/* Mobile / tablet compact top header */}
       <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-ink/8 bg-paper/95 px-4 backdrop-blur-md lg:hidden">
         <div className="flex min-w-0 items-center gap-2.5">
-          <Link href="/" className="flex shrink-0 items-center gap-2">
+          <Link
+            href="/components/atmosphere"
+            className="flex shrink-0 items-center gap-2"
+          >
             <DemoMark className="h-5 w-5 text-ink" />
             <span className="font-display text-sm font-semibold text-ink">
               UI Vault
