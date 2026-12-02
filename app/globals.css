@@ -1,0 +1,633 @@
+@import "tailwindcss";
+
+/* ── Design Tokens ────────────────────────────────────────
+   Apple HIG neutral dark & light surfaces + calibrated
+   cobalt brand palette + atmospheric gradient stops. */
+@theme {
+  /* Dark surfaces */
+  --color-ink: #09090b;
+  --color-surface: #141416;
+  --color-elevated: #1c1c1e;
+  --color-graphite: #16181d;
+  --color-graphite-elevated: #1f2229;
+
+  /* Light surfaces */
+  --color-paper: #ffffff;
+  --color-paper-2: #f5f5f7;
+
+  /* Brand accents */
+  --color-primary: #2997ff;
+  --color-accent: #52acff;
+  --color-glow: #52acff;
+  --color-primary-ink: #0066cc;
+
+  /* Atmospheric gradient palette */
+  --color-atmo-sapphire: #0d2b6b;
+  --color-atmo-cobalt: #1d5cff;
+  --color-atmo-iris: #5d6bff;
+  --color-atmo-periwinkle: #7c9aff;
+  --color-atmo-lavender: #b9c3ff;
+  --color-atmo-sky: #dbe9ff;
+  --color-atmo-ice: #eef5ff;
+  --color-atmo-mint: #dff7f0;
+  --color-atmo-pearl: #f7f0e6;
+  --color-atmo-slate: #94a3b8;
+
+  /* Radius — three disciplined steps */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Fluid type scale */
+  --text-hero: clamp(2.125rem, 3.8vw, 3.5rem);
+  --text-hero--line-height: 1.06;
+  --text-hero--letter-spacing: -0.03em;
+
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-label--letter-spacing: 0.18em;
+
+  --text-display: clamp(1.875rem, 3vw, 2.75rem);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.025em;
+
+  --text-statement: clamp(1.625rem, 2.8vw, 2.75rem);
+  --text-statement--line-height: 1.22;
+  --text-statement--letter-spacing: -0.025em;
+
+  --text-h2: clamp(1.5rem, 2.5vw, 2.25rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.025em;
+
+  --text-h3: clamp(1.1875rem, 1.5vw, 1.5rem);
+  --text-h3--line-height: 1.22;
+  --text-h3--letter-spacing: -0.02em;
+
+  --text-lead: clamp(1rem, 1.15vw, 1.125rem);
+  --text-lead--line-height: 1.6;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-geist);
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: 1.5rem;
+  @media (width >= 48rem) {
+    padding-inline: 3rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 4rem;
+  }
+}
+
+@utility section-y {
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+}
+
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* ── Atmospheric Gradient System (components/atmosphere) ─── */
+
+@keyframes atmo-drift-a {
+  0% {
+    transform: translate3d(-2%, -1.5%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2.5%, 1.5%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-1%, 2%, 0) scale(1.02);
+  }
+}
+
+@keyframes atmo-drift-b {
+  0% {
+    transform: translate3d(2%, 1%, 0) scale(1.03);
+  }
+  50% {
+    transform: translate3d(-2.5%, -1.5%, 0) scale(0.98);
+  }
+  100% {
+    transform: translate3d(1.5%, -2%, 0) scale(1.04);
+  }
+}
+
+@keyframes atmo-breathe {
+  0%,
+  100% {
+    opacity: 0.86;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+}
+
+.atmo-drift-a {
+  animation: atmo-drift-a 24s var(--ease-in-out) infinite alternate;
+  will-change: transform;
+}
+
+.atmo-drift-b {
+  animation: atmo-drift-b 30s var(--ease-in-out) infinite alternate;
+  will-change: transform;
+}
+
+.atmo-breathe {
+  animation: atmo-breathe 14s var(--ease-in-out) infinite;
+  will-change: transform, opacity;
+}
+
+.atmo-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+.atmo-blur-1 {
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 28%, black 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 28%, black 100%);
+}
+.atmo-blur-2 {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  mask-image: linear-gradient(to bottom, transparent 22%, black 58%, black 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 22%, black 58%, black 100%);
+}
+.atmo-blur-3 {
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  mask-image: linear-gradient(to bottom, transparent 48%, black 84%, black 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 48%, black 84%, black 100%);
+}
+.atmo-blur-4 {
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  mask-image: linear-gradient(to bottom, transparent 72%, black 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 72%, black 100%);
+}
+
+/* ── Option 1: Codex Sky ── */
+.atmo-codex-light-base {
+  background-color: var(--color-atmo-ice);
+  background-image:
+    radial-gradient(
+      95% 85% at 14% 12%,
+      color-mix(in srgb, var(--color-atmo-periwinkle) 72%, transparent) 0%,
+      color-mix(in srgb, var(--color-atmo-sky) 46%, transparent) 44%,
+      transparent 76%
+    ),
+    radial-gradient(
+      85% 80% at 86% 18%,
+      color-mix(in srgb, var(--color-atmo-lavender) 78%, transparent) 0%,
+      color-mix(in srgb, var(--color-atmo-periwinkle) 36%, transparent) 46%,
+      transparent 78%
+    ),
+    radial-gradient(
+      70% 65% at 52% 48%,
+      color-mix(in srgb, var(--color-paper) 88%, transparent) 0%,
+      color-mix(in srgb, var(--color-atmo-ice) 45%, transparent) 55%,
+      transparent 85%
+    ),
+    radial-gradient(
+      80% 70% at 72% 88%,
+      color-mix(in srgb, var(--color-primary) 26%, transparent) 0%,
+      transparent 72%
+    );
+}
+
+.atmo-codex-light-veil {
+  background-image:
+    radial-gradient(
+      55% 55% at 28% 72%,
+      color-mix(in srgb, var(--color-atmo-lavender) 54%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      60% 50% at 74% 36%,
+      color-mix(in srgb, var(--color-primary) 28%, transparent) 0%,
+      transparent 68%
+    );
+}
+
+.atmo-codex-dark-base {
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(
+      92% 78% at 50% 8%,
+      color-mix(in srgb, var(--color-atmo-periwinkle) 64%, transparent) 0%,
+      color-mix(in srgb, var(--color-atmo-cobalt) 44%, transparent) 38%,
+      color-mix(in srgb, var(--color-atmo-sapphire) 30%, transparent) 64%,
+      transparent 88%
+    ),
+    radial-gradient(
+      70% 65% at 18% 28%,
+      color-mix(in srgb, var(--color-atmo-lavender) 42%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      72% 68% at 84% 24%,
+      color-mix(in srgb, var(--color-primary) 38%, transparent) 0%,
+      transparent 72%
+    );
+}
+
+.atmo-codex-dark-veil {
+  background-image:
+    radial-gradient(
+      58% 54% at 32% 44%,
+      color-mix(in srgb, var(--color-atmo-iris) 34%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      55% 48% at 72% 52%,
+      color-mix(in srgb, var(--color-accent) 26%, transparent) 0%,
+      transparent 68%
+    );
+}
+
+.atmo-codex-card-plate {
+  background-color: var(--color-atmo-sky);
+  background-image:
+    radial-gradient(
+      110% 95% at 15% 15%,
+      var(--color-atmo-periwinkle) 0%,
+      color-mix(in srgb, var(--color-atmo-lavender) 75%, transparent) 38%,
+      transparent 72%
+    ),
+    radial-gradient(
+      95% 95% at 88% 82%,
+      color-mix(in srgb, var(--color-atmo-iris) 86%, transparent) 0%,
+      color-mix(in srgb, var(--color-atmo-periwinkle) 48%, transparent) 44%,
+      transparent 76%
+    ),
+    radial-gradient(
+      85% 75% at 72% 14%,
+      color-mix(in srgb, var(--color-paper) 92%, transparent) 0%,
+      transparent 68%
+    );
+}
+
+.atmo-codex-text-dark {
+  background-image: linear-gradient(
+    112deg,
+    var(--color-paper) 8%,
+    var(--color-atmo-lavender) 52%,
+    var(--color-accent) 96%
+  );
+}
+
+.atmo-codex-text-light {
+  background-image: linear-gradient(
+    112deg,
+    var(--color-ink) 4%,
+    var(--color-atmo-sapphire) 48%,
+    var(--color-atmo-cobalt) 96%
+  );
+}
+
+/* ── Option 2: Volumetric Aura ── */
+.atmo-aura-dark-base {
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(
+      88% 72% at 50% 42%,
+      color-mix(in srgb, var(--color-atmo-cobalt) 36%, transparent) 0%,
+      color-mix(in srgb, var(--color-atmo-sapphire) 56%, transparent) 40%,
+      color-mix(in srgb, var(--color-ink) 92%, transparent) 78%
+    ),
+    radial-gradient(
+      60% 45% at 50% 100%,
+      color-mix(in srgb, var(--color-atmo-sapphire) 26%, transparent) 0%,
+      transparent 72%
+    );
+}
+
+.atmo-aura-halo-ring {
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    transparent 26%,
+    color-mix(in srgb, var(--color-atmo-sapphire) 55%, transparent) 41%,
+    color-mix(in srgb, var(--color-atmo-cobalt) 82%, transparent) 50%,
+    color-mix(in srgb, var(--color-accent) 68%, transparent) 55%,
+    color-mix(in srgb, var(--color-atmo-sapphire) 40%, transparent) 63%,
+    transparent 76%
+  );
+  filter: blur(20px);
+}
+
+.atmo-aura-light-base {
+  background-color: var(--color-paper-2);
+  background-image:
+    radial-gradient(
+      82% 70% at 50% 34%,
+      color-mix(in srgb, var(--color-atmo-sky) 84%, transparent) 0%,
+      color-mix(in srgb, var(--color-atmo-periwinkle) 24%, transparent) 42%,
+      transparent 74%
+    ),
+    radial-gradient(
+      70% 60% at 50% 50%,
+      color-mix(in srgb, var(--color-paper) 90%, transparent) 0%,
+      transparent 68%
+    );
+}
+
+.atmo-aura-halo-ring-light {
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    transparent 28%,
+    color-mix(in srgb, var(--color-atmo-sky) 65%, transparent) 44%,
+    color-mix(in srgb, var(--color-primary) 34%, transparent) 53%,
+    color-mix(in srgb, var(--color-atmo-periwinkle) 24%, transparent) 62%,
+    transparent 76%
+  );
+  filter: blur(22px);
+}
+
+.atmo-aura-horizon {
+  background-image: radial-gradient(
+    74% 92% at 50% 52%,
+    color-mix(in srgb, var(--color-accent) 44%, transparent) 0%,
+    color-mix(in srgb, var(--color-atmo-cobalt) 36%, transparent) 30%,
+    color-mix(in srgb, var(--color-atmo-sapphire) 26%, transparent) 56%,
+    transparent 80%
+  );
+}
+
+.atmo-aura-rim-dark {
+  background: linear-gradient(
+    90deg,
+    transparent 6%,
+    color-mix(in srgb, var(--color-accent) 48%, transparent) 34%,
+    color-mix(in srgb, var(--color-paper) 70%, transparent) 50%,
+    color-mix(in srgb, var(--color-accent) 48%, transparent) 66%,
+    transparent 94%
+  );
+}
+
+.atmo-aura-rim-light {
+  background: linear-gradient(
+    90deg,
+    transparent 8%,
+    color-mix(in srgb, var(--color-primary-ink) 32%, transparent) 36%,
+    color-mix(in srgb, var(--color-atmo-cobalt) 46%, transparent) 50%,
+    color-mix(in srgb, var(--color-primary-ink) 32%, transparent) 64%,
+    transparent 92%
+  );
+}
+
+.atmo-aura-text-dark {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-paper) 12%,
+    var(--color-atmo-sky) 58%,
+    var(--color-accent) 100%
+  );
+}
+
+.atmo-aura-text-light {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-ink) 14%,
+    var(--color-atmo-sapphire) 62%,
+    var(--color-primary-ink) 100%
+  );
+}
+
+/* ── Option 3: Pastel Prism ── */
+.atmo-prism-light-base {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(
+      68% 62% at 10% 10%,
+      color-mix(in srgb, var(--color-atmo-sky) 94%, transparent) 0%,
+      color-mix(in srgb, var(--color-atmo-periwinkle) 28%, transparent) 38%,
+      transparent 74%
+    ),
+    radial-gradient(
+      64% 62% at 92% 14%,
+      color-mix(in srgb, var(--color-atmo-mint) 92%, transparent) 0%,
+      color-mix(in srgb, var(--color-atmo-sky) 42%, transparent) 44%,
+      transparent 76%
+    ),
+    radial-gradient(
+      72% 66% at 88% 92%,
+      color-mix(in srgb, var(--color-atmo-pearl) 96%, transparent) 0%,
+      color-mix(in srgb, var(--color-atmo-lavender) 24%, transparent) 46%,
+      transparent 78%
+    ),
+    radial-gradient(
+      60% 56% at 14% 88%,
+      color-mix(in srgb, var(--color-atmo-ice) 92%, transparent) 0%,
+      transparent 72%
+    );
+}
+
+.atmo-prism-light-veil {
+  background-image:
+    radial-gradient(
+      52% 48% at 24% 26%,
+      color-mix(in srgb, var(--color-primary) 16%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      54% 48% at 78% 74%,
+      color-mix(in srgb, var(--color-atmo-pearl) 72%, transparent) 0%,
+      transparent 70%
+    );
+}
+
+.atmo-prism-dark-base {
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(
+      70% 64% at 12% 14%,
+      color-mix(in srgb, var(--color-atmo-cobalt) 34%, transparent) 0%,
+      color-mix(in srgb, var(--color-atmo-sapphire) 24%, transparent) 40%,
+      transparent 74%
+    ),
+    radial-gradient(
+      64% 58% at 90% 18%,
+      color-mix(in srgb, var(--color-atmo-mint) 18%, transparent) 0%,
+      color-mix(in srgb, var(--color-atmo-iris) 20%, transparent) 42%,
+      transparent 76%
+    ),
+    radial-gradient(
+      68% 60% at 84% 92%,
+      color-mix(in srgb, var(--color-atmo-pearl) 18%, transparent) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      55% 50% at 16% 86%,
+      color-mix(in srgb, var(--color-atmo-periwinkle) 16%, transparent) 0%,
+      transparent 72%
+    );
+}
+
+.atmo-prism-dark-veil {
+  background-image:
+    radial-gradient(
+      50% 45% at 70% 34%,
+      color-mix(in srgb, var(--color-atmo-lavender) 18%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      48% 44% at 26% 68%,
+      color-mix(in srgb, var(--color-accent) 16%, transparent) 0%,
+      transparent 70%
+    );
+}
+
+.atmo-prism-text-light {
+  background-image: linear-gradient(
+    105deg,
+    var(--color-ink) 8%,
+    var(--color-primary-ink) 52%,
+    var(--color-atmo-iris) 94%
+  );
+}
+
+.atmo-prism-text-dark {
+  background-image: linear-gradient(
+    105deg,
+    var(--color-paper) 12%,
+    var(--color-atmo-sky) 56%,
+    var(--color-atmo-pearl) 96%
+  );
+}
+
+/* ── Scroll Timeline isometric graphic idle loops ────────── */
+@keyframes svc-blink {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+@keyframes svc-lift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes svc-float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(2px, -7px); }
+}
+@keyframes svc-scan {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(62px, 36px); }
+}
+@keyframes svc-ping {
+  from { transform: scale(1); opacity: 0.7; }
+  to { transform: scale(3.4); opacity: 0; }
+}
+.svc-blink {
+  animation: svc-blink 2.4s var(--ease-in-out) infinite;
+  animation-delay: var(--d, 0ms);
+}
+.svc-lift { animation: svc-lift 3.6s var(--ease-in-out) infinite; }
+.svc-float { animation: svc-float 4.8s var(--ease-in-out) infinite; }
+.svc-scan { animation: svc-scan 4.2s var(--ease-in-out) infinite; }
+.svc-ping { animation: svc-ping 0.9s var(--ease-out-expo) forwards; }
+
+@keyframes svc-ai-feed {
+  0% { transform: translate(0, 0); opacity: 0; }
+  4% { opacity: 1; }
+  13% { transform: translate(var(--tx), var(--ty)); opacity: 1; }
+  16%, 100% { transform: translate(var(--tx), var(--ty)); opacity: 0; }
+}
+@keyframes svc-ai-pulse {
+  0% { transform: translate(0, 0); opacity: 0; }
+  3% { opacity: 1; }
+  19% { transform: translate(var(--tx), var(--ty)); opacity: 1; }
+  23%, 100% { transform: translate(var(--tx), var(--ty)); opacity: 0; }
+}
+@keyframes svc-ai-glow {
+  0%, 100% { opacity: 0; }
+  7% { opacity: 1; }
+  30% { opacity: 0; }
+}
+@keyframes svc-ai-node {
+  0%, 100% { opacity: 0.45; }
+  6% { opacity: 1; }
+  32% { opacity: 0.45; }
+}
+@keyframes svc-ai-fire {
+  0% { transform: scale(0.2); opacity: 0; }
+  3% { opacity: 0.9; }
+  30%, 100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes svc-ai-out {
+  0% { transform: translateY(6px) scale(0.4); opacity: 0; }
+  8%, 30% { transform: translateY(0) scale(1); opacity: 1; }
+  40%, 100% { transform: translateY(-4px) scale(0.85); opacity: 0; }
+}
+.svc-ai-feed,
+.svc-ai-pulse,
+.svc-ai-glow,
+.svc-ai-node,
+.svc-ai-fire,
+.svc-ai-out {
+  animation-duration: 3.6s;
+  animation-timing-function: var(--ease-in-out);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  animation-delay: var(--d, 0ms);
+}
+.svc-ai-feed { animation-name: svc-ai-feed; }
+.svc-ai-pulse { animation-name: svc-ai-pulse; }
+.svc-ai-glow { animation-name: svc-ai-glow; }
+.svc-ai-node { animation-name: svc-ai-node; }
+.svc-ai-fire { animation-name: svc-ai-fire; animation-timing-function: var(--ease-out-expo); }
+.svc-ai-out { animation-name: svc-ai-out; animation-timing-function: var(--ease-out-expo); }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .atmo-drift-a,
+  .atmo-drift-b,
+  .atmo-breathe,
+  .svc-blink,
+  .svc-lift,
+  .svc-float,
+  .svc-scan,
+  .svc-ping,
+  .svc-ai-feed,
+  .svc-ai-pulse,
+  .svc-ai-glow,
+  .svc-ai-node,
+  .svc-ai-fire,
+  .svc-ai-out {
+    animation: none;
+  }
+  .svc-ping,
+  .svc-ai-feed,
+  .svc-ai-pulse,
+  .svc-ai-glow,
+  .svc-ai-fire,
+  .svc-ai-out {
+    opacity: 0;
+  }
+}
