@@ -1,7 +1,13 @@
 export type ComponentSlug =
   | "atmosphere"
+  | "curtain-split"
+  | "surface-morph"
+  | "portal-frame"
+  | "diagonal-wave"
+  | "glass-louvers"
   | "pillar-cards"
   | "scroll-timeline"
+  | "service-graphics"
   | "tabbed-products"
   | "inset-tray-cards"
   | "expanding-panels"
@@ -37,9 +43,69 @@ export const CATALOG_GROUPS: readonly CatalogGroup[] = [
         label: "Atmospheric Gradients",
         title: "Atmospheric gradient kits",
         description:
-          "Three cohesive gradient systems (Codex Sky, Volumetric Aura, Pastel Prism) covering hero canvases, section dissolves, card stages, and typography accents.",
+          "Explore six atmospheric palettes, three grainy gradients, and six animated gradients across hero canvases, section dissolves, card stages, and typography accents.",
         filePath: "components/atmosphere/",
-        badge: "3 kits",
+        badge: "15 kits",
+      },
+    ],
+  },
+  {
+    group: "Scroll Transitions",
+    items: [
+      {
+        slug: "curtain-split",
+        href: "/components/curtain-split",
+        group: "Scroll Transitions",
+        label: "Vertical Light-Curtain",
+        title: "Vertical light-curtain split",
+        description:
+          "Sui-inspired scroll-scrubbed 2D canvas of layered vertical optical ribbons that rise smoothly over a light section and part left/right from the center to unveil the dark timeline.",
+        filePath: "components/transitions/VerticalLightCurtain.tsx",
+        badge: "Opt 01",
+      },
+      {
+        slug: "surface-morph",
+        href: "/components/surface-morph",
+        group: "Scroll Transitions",
+        label: "Scroll Surface Morph",
+        title: "Continuous scroll surface morph",
+        description:
+          "Zero divider and zero pinned scroll pause — a sticky full-viewport atmospheric backdrop morphs behind both sections from pure paper through Codex Sky and deep sapphire into obsidian.",
+        filePath: "components/transitions/ScrollSurfaceMorph.tsx",
+        badge: "Opt 02",
+      },
+      {
+        slug: "portal-frame",
+        href: "/components/portal-frame",
+        group: "Scroll Transitions",
+        label: "Expanding Portal Frame",
+        title: "Expanding dark portal frame",
+        description:
+          "Apple Keynote / Linear style inset rounded obsidian frame haloed by Codex Sky glow that expands smoothly edge-to-edge via GPU clip-path into the dark timeline.",
+        filePath: "components/transitions/ExpandingPortalFrame.tsx",
+        badge: "Opt 03",
+      },
+      {
+        slug: "diagonal-wave",
+        href: "/components/diagonal-wave",
+        group: "Scroll Transitions",
+        label: "Diagonal Silk Wave",
+        title: "Diagonal silk wavefront wipe",
+        description:
+          "Three phase-shifted luminous silk curves on a 2D canvas sweep diagonally across white paper (ice-sky → periwinkle → cobalt → obsidian) to unveil the dark timeline.",
+        filePath: "components/transitions/DiagonalWaveWipe.tsx",
+        badge: "Opt 04",
+      },
+      {
+        slug: "glass-louvers",
+        href: "/components/glass-louvers",
+        group: "Scroll Transitions",
+        label: "Architectural Louvers",
+        title: "Architectural glass louvers",
+        description:
+          "Nine precision vertical glass shutters close in a center-out stagger — leading with luminous Codex Sky & cobalt glass before sealing seamlessly into pure obsidian.",
+        filePath: "components/transitions/ArchitecturalLouvers.tsx",
+        badge: "Opt 05",
       },
     ],
   },
@@ -65,6 +131,17 @@ export const CATALOG_GROUPS: readonly CatalogGroup[] = [
         description:
           "Alternating dark timeline with a scroll-linked progress beam, traveling comet marker, title scramble decoding, clip-path card unfolding, and live isometric SVG animations.",
         filePath: "components/sections/ScrollTimeline.tsx",
+      },
+      {
+        slug: "service-graphics",
+        href: "/components/service-graphics",
+        group: "Sections & Motion",
+        label: "Service Card Graphics",
+        title: "Service card SVG graphics & typography",
+        description:
+          "12 dark-mode animated SVG graphics (3 directions per category) inside upgraded timeline card chrome — crisp display typography, zero status-dot clutter, and live timeline preview.",
+        filePath: "components/sections/ServiceGraphicVariants.tsx",
+        badge: "12 SVGs",
       },
     ],
   },

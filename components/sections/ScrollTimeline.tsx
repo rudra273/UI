@@ -14,6 +14,9 @@ import {
 import IsometricGraphic, {
   type IsometricArtKey,
 } from "@/components/sections/IsometricGraphics";
+import ServiceGraphicVariant, {
+  type ServiceGraphicVariantId,
+} from "@/components/sections/ServiceGraphicVariants";
 import { EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
 
 /* ──────────────────────────────────────────────────────────
@@ -24,7 +27,7 @@ import { EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
      · the node lights & pings, connector draws out
      · the title decodes via a scramble reveal
      · the card unfolds smoothly via clip-path without layout shift
-     · the isometric SVG illustration draws in & runs its idle loop
+     · the SVG illustration animates smoothly inside the stage
    ────────────────────────────────────────────────────────── */
 
 export type TimelineItem = {
@@ -33,7 +36,10 @@ export type TimelineItem = {
   title: string;
   desc: string;
   art: IsometricArtKey;
+  variant?: ServiceGraphicVariantId;
 };
+
+export type TimelineChrome = "upgraded" | "legacy";
 
 const SCRAMBLE = "ABCDEFGHIJKLMNPQRSTUVWXYZ0123456789#%&/<>*+=";
 const NODE_OFFSET = 36;
@@ -42,10 +48,16 @@ export default function ScrollTimeline({
   heading,
   lead,
   items,
+  embedded = false,
+  transparent = false,
+  chrome = "legacy",
 }: {
-  heading: string;
-  lead: string;
+  heading?: string;
+  lead?: string;
   items: TimelineItem[];
+  embedded?: boolean;
+  transparent?: boolean;
+  chrome?: TimelineChrome;
 }) {
   const reduceMotion = useReducedMotion() ?? false;
   const listRef = useRef<HTMLDivElement>(null);
@@ -85,15 +97,27 @@ export default function ScrollTimeline({
   const opened = reduceMotion ? items.length : openCount;
 
   return (
-    <div className="overflow-hidden rounded-lg bg-ink px-6 py-14 text-white sm:px-10 sm:py-20">
-      <div className="max-w-2xl">
-        <h3 className="font-display text-h2 font-semibold text-white">
-          {heading}
-        </h3>
-        <p className="mt-4 text-lead text-white/60">{lead}</p>
-      </div>
+    <div
+      className={
+        embedded
+          ? `${transparent ? "bg-transparent" : "bg-ink"} px-6 pb-28 pt-6 text-white sm:px-10 lg:px-16`
+          : "overflow-hidden rounded-lg bg-ink px-6 py-14 text-white sm:px-10 sm:py-20"
+      }
+    >
+      <div className={embedded ? "mx-auto max-w-6xl" : ""}>
+        {heading && (
+          <div className="max-w-2xl">
+            <h3 className="font-display text-h2 font-semibold text-white">
+              {heading}
+            </h3>
+            {lead && <p className="mt-4 text-lead text-white/60">{lead}</p>}
+          </div>
+        )}
 
-      <div ref={listRef} className="relative mt-14 lg:mt-20">
+        <div
+          ref={listRef}
+          className={`relative ${heading ? "mt-14 lg:mt-20" : "mt-4"}`}
+        >
         {/* Center dashed line + progress + comet marker */}
         <div
           aria-hidden
@@ -131,10 +155,12 @@ export default function ScrollTimeline({
                 open={i < opened}
                 focused={!reduceMotion && i === opened - 1}
                 reduceMotion={reduceMotion}
+                chrome={chrome}
               />
             </div>
           ))}
         </div>
+      </div>
       </div>
     </div>
   );
@@ -146,12 +172,14 @@ function TimelineRow({
   open,
   focused,
   reduceMotion,
+  chrome,
 }: {
   item: TimelineItem;
   side: "left" | "right";
   open: boolean;
   focused: boolean;
   reduceMotion: boolean;
+  chrome: TimelineChrome;
 }) {
   const rightSide = side === "right";
 
@@ -202,6 +230,7 @@ function TimelineRow({
           open={open}
           focused={focused}
           reduceMotion={reduceMotion}
+          chrome={chrome}
         />
       </div>
     </div>
@@ -213,15 +242,22 @@ function TimelineCard({
   open,
   focused,
   reduceMotion,
+  chrome,
 }: {
   item: TimelineItem;
   open: boolean;
   focused: boolean;
   reduceMotion: boolean;
+  chrome: TimelineChrome;
 }) {
-  const { n, title, desc, art } = item;
-  const [graphicMounted, setGraphicMounted] = useState(false);
-  if (open && !graphicMounted) setGraphicMounted(true);
+  const { n, title, desc, art, variant } = item;
+  const [graphicMounted, setGraphicMounted] = useState(open || reduceMotion);
+  useEffect(() => {
+    if (open && !graphicMounted) {
+      const id = requestAnimationFrame(() => setGraphicMounted(true));
+      return () => cancelAnimationFrame(id);
+    }
+  }, [open, graphicMounted]);
 
   const progress = useMotionValue(reduceMotion ? 1 : 0);
   useEffect(() => {
@@ -246,6 +282,7 @@ function TimelineCard({
     (v) => `calc((var(--hh) - 100%) * ${(1 - v).toFixed(4)})`,
   );
 
+  const upgraded = chrome === "upgraded";
   const frame = focused ? "border-primary/40" : "border-white/10";
   const corner = open ? (focused ? "bg-primary" : "bg-glow/60") : "bg-white/20";
 
@@ -265,10 +302,12 @@ function TimelineCard({
         className={`relative border-x border-t bg-elevated/60 transition-colors duration-500 ${frame}`}
       >
         <div
-          className={`flex h-[var(--hh)] items-center gap-4 border-b px-4 transition-colors duration-500 md:px-5 ${frame}`}
+          className={`flex h-[var(--hh)] items-center gap-3.5 border-b px-4 transition-colors duration-500 md:gap-4 md:px-5 ${frame}`}
         >
           <span
-            className={`flex h-9 w-9 shrink-0 items-center justify-center border font-mono text-xs transition-colors duration-500 ${
+            className={`flex shrink-0 items-center justify-center border font-mono tabular-nums transition-colors duration-500 ${
+              upgraded ? "h-8 w-8 text-[11px] tracking-[0.06em]" : "h-9 w-9 text-xs"
+            } ${
               open
                 ? "border-primary/50 text-glow"
                 : "border-white/15 text-white/60"
@@ -277,9 +316,11 @@ function TimelineCard({
             {n}
           </span>
           <h4
-            className={`font-mono text-sm uppercase tracking-[0.12em] transition-colors duration-500 ${
-              open ? "text-white" : "text-white/50"
-            }`}
+            className={`transition-colors duration-500 ${
+              upgraded
+                ? "font-display text-[1.0625rem] font-medium tracking-[-0.015em] md:text-[1.125rem]"
+                : "font-mono text-sm uppercase tracking-[0.12em]"
+            } ${open ? "text-white" : "text-white/50"}`}
           >
             <ScrambleTitle
               text={title}
@@ -287,16 +328,18 @@ function TimelineCard({
               reduceMotion={reduceMotion}
             />
           </h4>
-          <span
-            aria-hidden
-            className={`ml-auto h-1.5 w-1.5 rounded-full transition-[background-color,box-shadow] duration-500 ${
-              focused
-                ? "bg-glow shadow-[0_0_10px_rgba(130,190,255,0.9)]"
-                : open
-                  ? "bg-white/30"
-                  : "bg-white/10"
-            }`}
-          />
+          {!upgraded && (
+            <span
+              aria-hidden
+              className={`ml-auto h-1.5 w-1.5 rounded-full transition-[background-color,box-shadow] duration-500 ${
+                focused
+                  ? "bg-glow shadow-[0_0_10px_rgba(130,190,255,0.9)]"
+                  : open
+                    ? "bg-white/30"
+                    : "bg-white/10"
+              }`}
+            />
+          )}
         </div>
 
         <div
@@ -305,21 +348,27 @@ function TimelineCard({
         >
           <div
             aria-hidden
-            className="absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_75%)]"
+            className="absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_75%)]"
           />
           <m.div
             initial={false}
-            animate={{ opacity: focused || reduceMotion ? 1 : 0.6 }}
+            animate={{ opacity: focused || reduceMotion ? 1 : 0.68 }}
             transition={{ duration: 0.6, ease: EASE_OUT }}
-            className="absolute inset-0 px-4 py-2.5"
+            className={variant ? "absolute inset-0 px-3 py-2" : "absolute inset-0 px-4 py-2.5"}
           >
-            {(graphicMounted || reduceMotion) && (
-              <IsometricGraphic
-                art={art}
-                open={open}
-                reduceMotion={reduceMotion}
-              />
-            )}
+            {(graphicMounted || reduceMotion) &&
+              (variant ? (
+                <ServiceGraphicVariant
+                  variant={variant}
+                  live={open && !reduceMotion}
+                />
+              ) : (
+                <IsometricGraphic
+                  art={art}
+                  open={open}
+                  reduceMotion={reduceMotion}
+                />
+              ))}
           </m.div>
         </div>
 
@@ -337,7 +386,13 @@ function TimelineCard({
           className="border-t border-white/10 p-4 md:p-5"
           inert={!open && !reduceMotion}
         >
-          <p className="min-h-[2lh] text-sm leading-relaxed text-white/65 md:text-[0.9375rem]">
+          <p
+            className={
+              upgraded
+                ? "min-h-[2lh] text-[0.9375rem] leading-[1.6] text-white/75"
+                : "min-h-[2lh] text-sm leading-relaxed text-white/65 md:text-[0.9375rem]"
+            }
+          >
             {desc}
           </p>
         </m.div>

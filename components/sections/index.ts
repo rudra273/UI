@@ -9,4 +9,18 @@ export {
   type PillarIllustrationKey,
 } from "./PillarIllustrations";
 export { default as PillarShowcase, type PillarItem } from "./PillarShowcase";
-export { default as ScrollTimeline, type TimelineItem } from "./ScrollTimeline";
+export {
+  default as ScrollTimeline,
+  type TimelineChrome,
+  type TimelineItem,
+} from "./ScrollTimeline";
+export {
+  default as ServiceGraphicVariant,
+  SERVICE_CATEGORIES,
+  SERVICE_GRAPHIC_VARIANTS,
+  type ServiceCategoryKey,
+  type ServiceCategoryMeta,
+  type ServiceGraphicMeta,
+  type ServiceGraphicVariantId,
+} from "./ServiceGraphicVariants";
+export { default as ServiceGraphicsLab } from "./ServiceGraphicsLab";

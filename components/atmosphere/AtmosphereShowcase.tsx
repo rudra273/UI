@@ -27,7 +27,10 @@ import {
 } from "./VolumetricAura";
 import type { AtmosphereOptionId, AtmosphereTone } from "./shared";
 
+import { gradientKits } from "./gradientKits";
+
 interface OptionMeta {
+  group: "Atmospheric" | "Grainy" | "Animated";
   id: AtmosphereOptionId;
   index: string;
   name: string;
@@ -40,6 +43,7 @@ interface OptionMeta {
 const OPTIONS: readonly OptionMeta[] = [
   {
     id: "codex-sky",
+    group: "Atmospheric",
     index: "01",
     name: "Codex Sky",
     reference: "Periwinkle & Cobalt Silk",
@@ -51,6 +55,7 @@ const OPTIONS: readonly OptionMeta[] = [
   },
   {
     id: "volumetric-aura",
+    group: "Atmospheric",
     index: "02",
     name: "Volumetric Aura",
     reference: "Sapphire Halo & Horizon",
@@ -62,6 +67,7 @@ const OPTIONS: readonly OptionMeta[] = [
   },
   {
     id: "pastel-prism",
+    group: "Atmospheric",
     index: "03",
     name: "Pastel Prism",
     reference: "Gallery Pearl & Spectral Edge",
@@ -71,6 +77,7 @@ const OPTIONS: readonly OptionMeta[] = [
     bestFor:
       "Light product frames, calm gallery cards, light transitions, and subtle editorial accents.",
   },
+  ...gradientKits,
 ];
 
 function getOptionPrimitives(id: AtmosphereOptionId) {
@@ -96,6 +103,11 @@ function getOptionPrimitives(id: AtmosphereOptionId) {
         CardFrame: PastelPrismCardFrame,
         Text: PastelPrismText,
       };
+    default: {
+      const kit = gradientKits.find((kit) => kit.id === id);
+      if (!kit) throw new Error(`Unknown gradient kit ${id}`);
+      return kit;
+    }
   }
 }
 
@@ -168,13 +180,23 @@ export default function AtmosphereShowcase() {
         </div>
       </div>
 
+      <div role="group" aria-label="Gradient collection" className="flex flex-wrap gap-2">
+        {(["Atmospheric", "Grainy", "Animated"] as const).map((group) => (
+          <button key={group} type="button" aria-pressed={active.group === group}
+            onClick={() => selectOption(OPTIONS.find((option) => option.group === group)!)}
+            className={`rounded-md border px-4 py-2 text-sm font-medium ${active.group === group ? "border-ink bg-ink text-paper" : "border-ink/15 hover:border-ink/40"}`}>
+            {group}
+          </button>
+        ))}
+      </div>
       {/* Option tabs */}
       <div
         role="tablist"
         aria-label="Atmospheric gradient design options"
-        className="grid grid-cols-1 gap-3 sm:grid-cols-3"
+        className="grid grid-cols-2 gap-2 sm:grid-cols-3"
       >
-        {OPTIONS.map((option) => {
+        {OPTIONS.filter((option) => option.group === active.group).map((option) => {
+          const Swatch = getOptionPrimitives(option.id).Backdrop;
           const isSelected = option.id === active.id;
           return (
             <button
@@ -183,13 +205,16 @@ export default function AtmosphereShowcase() {
               type="button"
               aria-selected={isSelected}
               onClick={() => selectOption(option)}
-              className={`group rounded-md border p-4 text-left transition-colors ${
+              className={`group overflow-hidden rounded-md border p-2 text-left transition-colors ${
                 isSelected
                   ? "border-ink bg-ink text-paper"
                   : "border-ink/10 bg-paper-2 text-ink hover:border-ink/25"
               }`}
             >
-              <div className="flex items-center justify-between gap-2">
+              <div aria-hidden="true" className="relative mb-2 h-14 overflow-hidden rounded-sm">
+                <Swatch tone={option.defaultTone} animated={false} />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-1">
                 <span
                   className={`font-mono text-label uppercase ${
                     isSelected ? "text-paper/65" : "text-ink/45"
@@ -205,7 +230,7 @@ export default function AtmosphereShowcase() {
                   {option.reference}
                 </span>
               </div>
-              <p className="mt-2 font-display text-h3 font-medium">
+              <p className="mt-1 font-display text-lg font-medium">
                 {option.name}
               </p>
             </button>

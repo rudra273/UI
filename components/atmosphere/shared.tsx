@@ -1,9 +1,12 @@
+import type { GradientKitId } from "./gradientKits";
+
 export type AtmosphereTone = "dark" | "light";
 
 export type AtmosphereOptionId =
   | "codex-sky"
   | "volumetric-aura"
-  | "pastel-prism";
+  | "pastel-prism"
+  | GradientKitId;
 
 export type SurfaceToken = "ink" | "paper" | "paper-2";
 

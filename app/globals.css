@@ -601,6 +601,201 @@ body {
 .svc-ai-fire { animation-name: svc-ai-fire; animation-timing-function: var(--ease-out-expo); }
 .svc-ai-out { animation-name: svc-ai-out; animation-timing-function: var(--ease-out-expo); }
 
+/* ── Upgraded Service Card SVG graphics (sg-*) ───────────── */
+@keyframes sg-flow {
+  0% { stroke-dashoffset: var(--dash-start, 180); opacity: 0; }
+  12% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { stroke-dashoffset: var(--dash-end, -180); opacity: 0; }
+}
+
+@keyframes sg-flow-loop {
+  from { stroke-dashoffset: var(--dash-len, 240); }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes sg-pulse-soft {
+  0%, 100% { opacity: 0.35; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes sg-glow-breathe {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@keyframes sg-float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes sg-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sg-scan-x {
+  0% { transform: translateX(0px); opacity: 0; }
+  8% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateX(286px); opacity: 0; }
+}
+
+@keyframes sg-scan-y {
+  0% { transform: translateY(48px); opacity: 0; }
+  12% { opacity: 0.95; }
+  78% { opacity: 0.95; }
+  100% { transform: translateY(-62px); opacity: 0; }
+}
+
+@keyframes sg-ripple {
+  0% { transform: scale(0.55); opacity: 0; }
+  18% { opacity: 0.72; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+@keyframes sg-step-light {
+  0%, 100% { opacity: 0.28; }
+  22%, 44% { opacity: 1; }
+  62% { opacity: 0.28; }
+}
+
+@keyframes sg-snap-x {
+  0%, 18% { transform: translateX(var(--dx, 0px)) translateY(var(--dy, 0px)); opacity: 0.72; }
+  36%, 76% { transform: translateX(0px) translateY(0px); opacity: 1; }
+  92%, 100% { transform: translateX(var(--dx, 0px)) translateY(var(--dy, 0px)); opacity: 0.72; }
+}
+
+@keyframes sg-guide-flash {
+  0%, 28%, 82%, 100% { opacity: 0; }
+  38%, 68% { opacity: 0.85; }
+}
+
+@keyframes sg-fault-catch {
+  0% { transform: translateX(0px); opacity: 0; }
+  10% { opacity: 1; }
+  48% { transform: translateX(124px); opacity: 1; }
+  62% { transform: translateX(124px) scale(1.18); opacity: 0.95; }
+  78%, 100% { transform: translateX(124px) scale(0.4); opacity: 0; }
+}
+
+@keyframes sg-reticle {
+  0%, 100% { transform: translate(0px, 0px); }
+  20% { transform: translate(86px, -36px); }
+  40% { transform: translate(172px, 0px); }
+  60% { transform: translate(86px, 36px); }
+  80% { transform: translate(256px, 0px); }
+}
+
+@keyframes sg-bar-reveal {
+  0%, 10% { transform: scaleX(0.35); opacity: 0.45; }
+  35%, 78% { transform: scaleX(1); opacity: 1; }
+  95%, 100% { transform: scaleX(0.35); opacity: 0.45; }
+}
+
+@keyframes sg-beam-rise {
+  0% { transform: translateY(24px); opacity: 0; }
+  20% { opacity: 0.95; }
+  72% { transform: translateY(-28px); opacity: 0.85; }
+  100% { transform: translateY(-44px); opacity: 0; }
+}
+
+@keyframes sg-check-pop {
+  0%, 14% { stroke-dashoffset: 18; opacity: 0.25; }
+  30%, 82% { stroke-dashoffset: 0; opacity: 1; }
+  96%, 100% { stroke-dashoffset: 18; opacity: 0.25; }
+}
+
+.sg-origin {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sg-origin-left {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+.sg-flow {
+  animation: sg-flow var(--dur, 3.6s) var(--ease-in-out) infinite;
+  animation-delay: var(--d, 0ms);
+}
+
+.sg-flow-loop {
+  animation: sg-flow-loop var(--dur, 4.2s) linear infinite;
+  animation-delay: var(--d, 0ms);
+}
+
+.sg-pulse-soft {
+  animation: sg-pulse-soft var(--dur, 3.6s) var(--ease-in-out) infinite;
+  animation-delay: var(--d, 0ms);
+}
+
+.sg-glow-breathe {
+  animation: sg-glow-breathe var(--dur, 4s) var(--ease-in-out) infinite;
+  animation-delay: var(--d, 0ms);
+}
+
+.sg-float-slow {
+  animation: sg-float-slow var(--dur, 4.8s) var(--ease-in-out) infinite;
+  animation-delay: var(--d, 0ms);
+}
+
+.sg-spin-slow {
+  animation: sg-spin-slow var(--dur, 14s) linear infinite;
+}
+
+.sg-scan-x {
+  animation: sg-scan-x var(--dur, 4.8s) var(--ease-in-out) infinite;
+}
+
+.sg-scan-y {
+  animation: sg-scan-y var(--dur, 4.4s) var(--ease-in-out) infinite;
+}
+
+.sg-ripple {
+  animation: sg-ripple var(--dur, 4.2s) var(--ease-out-expo) infinite;
+  animation-delay: var(--d, 0ms);
+}
+
+.sg-step-light {
+  animation: sg-step-light var(--dur, 4.2s) var(--ease-in-out) infinite;
+  animation-delay: var(--d, 0ms);
+}
+
+.sg-snap-x {
+  animation: sg-snap-x var(--dur, 5.2s) var(--ease-out-expo) infinite;
+  animation-delay: var(--d, 0ms);
+}
+
+.sg-guide-flash {
+  animation: sg-guide-flash var(--dur, 5.2s) var(--ease-in-out) infinite;
+}
+
+.sg-fault-catch {
+  animation: sg-fault-catch var(--dur, 4.4s) var(--ease-in-out) infinite;
+}
+
+.sg-reticle {
+  animation: sg-reticle var(--dur, 6.4s) var(--ease-in-out) infinite;
+}
+
+.sg-bar-reveal {
+  animation: sg-bar-reveal var(--dur, 4.6s) var(--ease-out-expo) infinite;
+  animation-delay: var(--d, 0ms);
+}
+
+.sg-beam-rise {
+  animation: sg-beam-rise var(--dur, 3.8s) var(--ease-out-expo) infinite;
+  animation-delay: var(--d, 0ms);
+}
+
+.sg-check-pop {
+  stroke-dasharray: 18;
+  animation: sg-check-pop var(--dur, 4.8s) var(--ease-out-expo) infinite;
+  animation-delay: var(--d, 0ms);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -619,7 +814,24 @@ body {
   .svc-ai-glow,
   .svc-ai-node,
   .svc-ai-fire,
-  .svc-ai-out {
+  .svc-ai-out,
+  .sg-flow,
+  .sg-flow-loop,
+  .sg-pulse-soft,
+  .sg-glow-breathe,
+  .sg-float-slow,
+  .sg-spin-slow,
+  .sg-scan-x,
+  .sg-scan-y,
+  .sg-ripple,
+  .sg-step-light,
+  .sg-snap-x,
+  .sg-guide-flash,
+  .sg-fault-catch,
+  .sg-reticle,
+  .sg-bar-reveal,
+  .sg-beam-rise,
+  .sg-check-pop {
     animation: none;
   }
   .svc-ping,
@@ -627,7 +839,13 @@ body {
   .svc-ai-pulse,
   .svc-ai-glow,
   .svc-ai-fire,
-  .svc-ai-out {
+  .svc-ai-out,
+  .sg-ripple,
+  .sg-fault-catch {
     opacity: 0;
+  }
+  .sg-check-pop {
+    stroke-dashoffset: 0;
+    opacity: 1;
   }
 }

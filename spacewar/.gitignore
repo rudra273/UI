@@ -1,0 +1,8 @@
+.godot/
+android/build/
+android/plugins/
+builds/
+*.keystore
+export_credentials.cfg
+
+android/.build_version

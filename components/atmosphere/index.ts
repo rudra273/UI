@@ -25,3 +25,4 @@ export {
   type AtmosphereTone,
   type SurfaceToken,
 } from "./shared";
+export { gradientKits, type GradientKitId } from "./gradientKits";
